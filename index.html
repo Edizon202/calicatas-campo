@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12325b">
+<meta name="robots" content="noindex">
+<title>Calicatas de campo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/32.png">
+<link rel="apple-touch-icon" href="iconos/180.png">
+<link rel="stylesheet" href="enketo.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<p id="carga">Abriendo…</p>
+<main id="inicio" hidden>
+  <header class="tapa"><img src="iconos/48.png" alt="" width="40" height="40"><div><h1>Calicatas de campo</h1><small id="version"></small></div><span id="red"></span></header>
+  <button id="actualizar" class="bt pri ancho" type="button" hidden>Hay una versión nueva: actualizar</button>
+  <section class="proy"><div><small>Proyecto</small><strong id="proyecto"></strong><small id="ficha-proy"></small></div><button id="b-proy" class="bt" type="button">Cambiar</button></section>
+  <p id="nota-proy" class="ojo" hidden></p>
+  <input id="archivo-lista" type="file" accept=".txt,text/plain,application/json" hidden>
+  <button id="nueva" class="bt pri grande" type="button">Nueva calicata</button>
+  <div id="pend" role="status" hidden><p></p><button class="bt" type="button"></button></div>
+  <p class="cuenta"><b id="n-term">0</b> terminadas · <b id="n-borr">0</b> sin terminar</p>
+  <input id="buscar" type="search" placeholder="Buscar calicata o estructura" aria-label="Buscar calicata o estructura">
+  <section id="lista" aria-label="Calicatas"></section>
+  <section id="central"><h2>Envío al administrador</h2>
+    <p id="central-estado" class="nota"></p>
+    <div class="reja"><button id="b-sinc" class="bt" type="button">Sincronizar ahora</button><button id="b-central" class="bt" type="button">Conectar con mi código</button></div>
+  </section>
+  <section id="nube"><h2>Google Drive</h2>
+    <p id="nube-estado" class="nota"></p>
+    <div class="reja"><button id="b-subir" class="bt" type="button">Subir a Drive</button><button id="b-desc" class="bt" type="button" hidden>Desconectar</button></div>
+  </section>
+  <section id="descargas"><h2>Descargar el proyecto</h2>
+    <div id="verif"><p id="verif-estado" class="nota"></p><button id="b-verif" class="bt" type="button">Verificar registros</button></div>
+    <div id="nombres"><p id="nombres-estado" class="nota"></p><button id="b-nombres" class="bt" type="button">Revisar nombres</button></div>
+    <div class="reja"><button id="b-pdf" class="bt" type="button">Registros PDF</button><button id="b-fotos" class="bt" type="button">Fotografías</button><button id="b-excel" class="bt" type="button">Excel procesado</button></div>
+    <h2>Respaldo de este equipo</h2>
+    <div class="reja"><button id="b-resp" class="bt" type="button">Descargar respaldo</button><button id="b-rec" class="bt" type="button">Recuperar respaldo</button></div>
+    <input id="archivo" type="file" accept=".zip,application/zip" hidden>
+    <p class="nota">Los datos se guardan primero en este equipo. <span id="nota-envio"></span> <span id="memoria"></span> <span id="offline"></span></p>
+  </section>
+</main>
+<main id="form" class="main" hidden>
+  <header class="tapa fija"><button id="salir" class="bt" type="button">Guardar y salir</button><div class="der"><span id="paso"></span><small id="guardado" role="status"></small></div><div id="barra"><i></i></div></header>
+  <article class="paper" id="hoja"></article>
+</main>
+<template id="pie-plantilla">
+  <section class="form-footer pie"><button type="button" class="previous-page bt disabled">Atrás</button><button type="button" class="next-page bt pri disabled">Siguiente</button><button type="button" id="terminar" class="bt pri">Terminar</button></section>
+</template>
+<div id="espera" role="status" hidden><div></div><span></span></div>
+<div id="aviso" role="alert"></div>
+<script src="app.js"></script>
+</body>
+</html>
